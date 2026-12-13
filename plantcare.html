@@ -1,0 +1,598 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Plant Care Tips | Dewdrop Lane</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: #f7fbf5;
+            color: #344b38;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* NAVBAR */
+
+        header {
+            background: white;
+            padding: 15px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            box-shadow: 0 3px 15px rgba(50, 80, 50, 0.08);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .brand img {
+            width: 48px;
+            height: 48px;
+            object-fit: contain;
+        }
+
+        .brand h2 {
+            font-family: 'Quicksand', sans-serif;
+            color: #47764d;
+            font-size: 25px;
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #526b55;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #8aaa76;
+        }
+
+        /* HERO */
+
+        .hero {
+            background:
+                linear-gradient(rgba(36, 70, 42, 0.55),
+                rgba(36, 70, 42, 0.55)),
+                url("https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=1600&q=85");
+
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 90px 20px;
+        }
+
+        .hero h1 {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            max-width: 650px;
+            margin: auto;
+            line-height: 1.8;
+        }
+
+        /* INTRO */
+
+        .intro {
+            text-align: center;
+            padding: 50px 20px 25px;
+        }
+
+        .intro h2 {
+            font-family: 'Quicksand', sans-serif;
+            color: #47764d;
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .intro p {
+            max-width: 700px;
+            margin: auto;
+            color: #718071;
+            line-height: 1.8;
+        }
+
+        /* CARE CARDS */
+
+        .care-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            padding: 35px 7% 60px;
+        }
+
+        .care-card {
+            background: white;
+            border-radius: 22px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(60, 90, 60, 0.09);
+            transition: 0.3s;
+        }
+
+        .care-card:hover {
+            transform: translateY(-7px);
+        }
+
+        .care-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .care-content {
+            padding: 23px;
+        }
+
+        .care-content h3 {
+            font-family: 'Quicksand', sans-serif;
+            color: #47764d;
+            font-size: 22px;
+            margin-bottom: 12px;
+        }
+
+        .care-content p {
+            color: #718071;
+            line-height: 1.8;
+            font-size: 15px;
+        }
+
+        .care-content ul {
+            padding-left: 20px;
+            margin-top: 12px;
+            color: #718071;
+            line-height: 1.9;
+        }
+
+        /* DAILY ROUTINE */
+
+        .routine {
+            background: #eaf3e5;
+            padding: 60px 7%;
+            text-align: center;
+        }
+
+        .routine h2 {
+            font-family: 'Quicksand', sans-serif;
+            color: #47764d;
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .routine p {
+            color: #718071;
+            max-width: 650px;
+            margin: auto;
+            line-height: 1.8;
+        }
+
+        .routine-box {
+            background: white;
+            max-width: 750px;
+            margin: 30px auto 0;
+            padding: 30px;
+            border-radius: 22px;
+            text-align: left;
+            box-shadow: 0 5px 20px rgba(60, 90, 60, 0.08);
+        }
+
+        .routine-box h3 {
+            color: #47764d;
+            font-family: 'Quicksand', sans-serif;
+            margin-bottom: 15px;
+        }
+
+        .routine-box ul {
+            list-style: none;
+            line-height: 2.2;
+            color: #718071;
+        }
+
+        .routine-box li::before {
+            content: "🌿 ";
+        }
+
+        /* COMMON PROBLEMS */
+
+        .problems {
+            padding: 60px 7%;
+            text-align: center;
+        }
+
+        .problems h2 {
+            font-family: 'Quicksand', sans-serif;
+            color: #47764d;
+            font-size: 32px;
+            margin-bottom: 30px;
+        }
+
+        .problem-table {
+            max-width: 900px;
+            margin: auto;
+            overflow-x: auto;
+            background: white;
+            border-radius: 18px;
+            box-shadow: 0 5px 20px rgba(60, 90, 60, 0.08);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th {
+            background: #7fa574;
+            color: white;
+            padding: 17px;
+        }
+
+        td {
+            padding: 17px;
+            border-bottom: 1px solid #edf2e9;
+            color: #718071;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* MESSAGE */
+
+        .message {
+            background: #f0f6eb;
+            text-align: center;
+            padding: 45px 20px;
+        }
+
+        .message h2 {
+            font-family: 'Quicksand', sans-serif;
+            color: #47764d;
+            font-size: 28px;
+            margin-bottom: 12px;
+        }
+
+        .message p {
+            color: #718071;
+            line-height: 1.8;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #35583b;
+            color: white;
+            text-align: center;
+            padding: 25px 15px;
+            line-height: 1.8;
+        }
+
+        footer p {
+            font-size: 14px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 900px) {
+            .care-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            header {
+                justify-content: center;
+            }
+
+            nav {
+                justify-content: center;
+            }
+
+            .care-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 34px;
+            }
+
+            .routine-box {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <header>
+        <a href="index.html" class="brand">
+            <img src="images/logo.png" alt="Dewdrop Lane logo">
+            <h2>Dewdrop Lane</h2>
+        </a>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="plants.html">Plants</a>
+    <a href="care.html">Care Tips</a>
+    <a href="essentials.html">Essentials</a>
+    <a href="contact.html">Contact</a>
+    <a href="feedback.html">Feedback</a>
+    <a href="login.html">Login</a>
+    <a href="signup.html">Sign Up</a>
+</nav>
+
+       
+    </header>
+
+    <!-- HERO SECTION -->
+
+    <section class="hero">
+        <h1>Little Plant Care Guide 🌱</h1>
+        <p>
+            A little love, a little sunlight and a little water
+            can help your green friends grow beautifully.
+        </p>
+    </section>
+
+    <!-- INTRODUCTION -->
+
+    <section class="intro">
+        <h2>Happy Plants, Happy Homes</h2>
+        <p>
+            Every plant has its own needs. Learn simple ways to
+            care for your plants and keep them fresh, healthy
+            and full of life.
+        </p>
+    </section>
+
+    <!-- CARE TIPS -->
+
+    <section class="care-grid">
+
+        <div class="care-card">
+           <img
+    src="https://images.unsplash.com/photo-1718873986752-fba00af699ae?auto=format&fit=crop&w=800&q=85"
+    alt="A person watering a green houseplant with a watering can"
+    loading="lazy"
+>
+            <div class="care-content">
+                <h3>💧 Watering</h3>
+                <p>
+                    Water your plants when the soil begins to feel dry.
+                    Avoid giving too much water at once.
+                </p>
+
+                <ul>
+                    <li>Check the soil before watering.</li>
+                    <li>Use pots with drainage holes.</li>
+                    <li>Do not let roots sit in water.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="care-card">
+            <img
+                src="https://images.unsplash.com/photo-1497250681960-ef046c08a56e?auto=format&fit=crop&w=800&q=85"
+                alt="Indoor green plants receiving natural light"
+            >
+
+            <div class="care-content">
+                <h3>☀️ Sunlight</h3>
+                <p>
+                    Plants need light to grow. Place them where
+                    they receive the right amount of sunlight.
+                </p>
+
+                <ul>
+                    <li>Keep indoor plants near bright windows.</li>
+                    <li>Avoid harsh afternoon sunlight for delicate plants.</li>
+                    <li>Rotate pots occasionally for even growth.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="care-card">
+            <img
+                src="https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=800&q=85"
+                alt="Plant growing in a pot with soil"
+            >
+
+            <div class="care-content">
+                <h3>🪴 Healthy Soil</h3>
+                <p>
+                    Good soil gives plants the nutrients and support
+                    they need to grow strong.
+                </p>
+
+                <ul>
+                    <li>Use suitable potting soil.</li>
+                    <li>Keep the soil loose and well-draining.</li>
+                    <li>Add compost when needed.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="care-card">
+            <img
+    src="https://contentgrid.homedepot-static.com/hdus/en_US/DTCCOMNEW/Articles/how-to-be-the-best-new-houseplant-parent-2023-step-8.jpg"
+    alt="A person carefully trimming a houseplant leaf with scissors"
+    loading="lazy"
+>
+            <div class="care-content">
+                <h3>✂️ Pruning</h3>
+                <p>
+                    Remove dry or damaged leaves to help your plant
+                    look neat and stay healthy.
+                </p>
+
+                <ul>
+                    <li>Use clean scissors.</li>
+                    <li>Remove yellow and dead leaves.</li>
+                    <li>Trim overgrown stems carefully.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="care-card">
+            <img
+                src="https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&w=800&q=85"
+                alt="Small plants arranged together in a garden"
+            >
+
+            <div class="care-content">
+                <h3>🌿 Plant Food</h3>
+                <p>
+                    Plants need nutrients to grow. Feed them gently
+                    during their growing season.
+                </p>
+
+                <ul>
+                    <li>Use suitable plant fertiliser.</li>
+                    <li>Follow the instructions on the label.</li>
+                    <li>Avoid over-fertilising.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="care-card">
+            <img
+                src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=800&q=85"
+                alt="A collection of healthy green houseplants"
+            >
+
+            <div class="care-content">
+                <h3>🌱 Regular Care</h3>
+                <p>
+                    Spend a few minutes checking your plants.
+                    Small steps make a big difference.
+                </p>
+
+                <ul>
+                    <li>Look for pests on leaves.</li>
+                    <li>Clean dusty leaves gently.</li>
+                    <li>Check whether plants need repotting.</li>
+                </ul>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- SIMPLE ROUTINE -->
+
+    <section class="routine">
+        <h2>Your Little Plant Routine</h2>
+
+        <p>
+            You do not need to spend hours caring for plants.
+            A simple routine can help you remember the basics.
+        </p>
+
+        <div class="routine-box">
+            <h3>A Tiny Daily Checklist</h3>
+
+            <ul>
+                <li>Check if any plant needs water.</li>
+                <li>Look for yellow or dry leaves.</li>
+                <li>Make sure plants receive enough light.</li>
+                <li>Check for insects or pests.</li>
+                <li>Enjoy a little greenery around you!</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- COMMON PLANT PROBLEMS -->
+
+    <section class="problems">
+        <h2>Plant Problems & Little Solutions</h2>
+
+        <div class="problem-table">
+            <table>
+                <tr>
+                    <th>Plant Problem</th>
+                    <th>Possible Reason</th>
+                    <th>Simple Solution</th>
+                </tr>
+
+                <tr>
+                    <td>Yellow Leaves</td>
+                    <td>Too much water or poor drainage</td>
+                    <td>Check soil moisture and drainage.</td>
+                </tr>
+
+                <tr>
+                    <td>Dry Leaf Tips</td>
+                    <td>Low humidity or irregular watering</td>
+                    <td>Check watering and humidity.</td>
+                </tr>
+
+                <tr>
+                    <td>Slow Growth</td>
+                    <td>Not enough light or nutrients</td>
+                    <td>Provide suitable light and care.</td>
+                </tr>
+
+                <tr>
+                    <td>Drooping Leaves</td>
+                    <td>Watering stress</td>
+                    <td>Check the soil before watering.</td>
+                </tr>
+            </table>
+        </div>
+    </section>
+
+    <!-- FINAL MESSAGE -->
+
+    <section class="message">
+        <h2>Grow at Your Own Pace 🌷</h2>
+        <p>
+            Plants take time to grow, and so do we.
+            Be patient, keep learning and enjoy every little leaf.
+        </p>
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer>
+        <h3>Dewdrop Lane 🌿</h3>
+        <p>Where little drops nurture big dreams.</p>
+        <p>© 2026 Dewdrop Lane. Made with love for little plant lovers.</p>
+    </footer>
+
+</body>
+</html>

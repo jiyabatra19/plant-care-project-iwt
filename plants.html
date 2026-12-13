@@ -1,0 +1,723 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plant Catalogue | Dewdrop Lane</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: #f7fbf5;
+            color: #344b38;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* NAVBAR */
+
+        header {
+            background: white;
+            padding: 15px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            box-shadow: 0 3px 15px rgba(50, 80, 50, 0.08);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .brand img {
+            width: 48px;
+            height: 48px;
+            object-fit: contain;
+        }
+
+        .brand h2 {
+            font-family: 'Quicksand', sans-serif;
+            color: #47764d;
+            font-size: 25px;
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #526b55;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #8aaa76;
+        }
+
+        /* PAGE BANNER */
+
+        .banner {
+            background: linear-gradient(
+                rgba(34, 68, 39, 0.55),
+                rgba(34, 68, 39, 0.55)
+            ),
+            url("https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=1600&q=85");
+
+            background-size: cover;
+            background-position: center;
+            text-align: center;
+            padding: 85px 20px;
+            color: white;
+        }
+
+        .banner h1 {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 48px;
+            margin-bottom: 12px;
+        }
+
+        .banner p {
+            font-size: 18px;
+        }
+
+        /* INTRO */
+
+        .intro {
+            text-align: center;
+            padding: 45px 20px 25px;
+        }
+
+        .intro h2 {
+            font-family: 'Quicksand', sans-serif;
+            color: #47764d;
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .intro p {
+            max-width: 650px;
+            margin: auto;
+            line-height: 1.8;
+            color: #718071;
+        }
+
+        /* SEARCH AND FILTER */
+
+        .filters {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            padding: 25px 20px 35px;
+        }
+
+        .filters input,
+        .filters select {
+            padding: 13px 18px;
+            border: 1px solid #d5e4d1;
+            border-radius: 25px;
+            background: white;
+            font-family: 'Nunito', sans-serif;
+            font-size: 15px;
+            outline: none;
+            min-width: 230px;
+        }
+
+        .filters input:focus,
+        .filters select:focus {
+            border-color: #83a978;
+            box-shadow: 0 0 0 3px rgba(131, 169, 120, 0.15);
+        }
+
+        /* PLANT CARDS */
+
+        .plant-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+            padding: 0 7% 65px;
+        }
+
+        .plant-card {
+            background: white;
+            border-radius: 22px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(60, 90, 60, 0.09);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .plant-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 12px 28px rgba(60, 90, 60, 0.15);
+        }
+
+        .plant-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            display: block;
+            background: #eaf2e6;
+        }
+
+        .plant-info {
+            padding: 20px;
+        }
+
+        .plant-info h3 {
+            font-family: 'Quicksand', sans-serif;
+            color: #47764d;
+            font-size: 21px;
+            margin-bottom: 8px;
+        }
+
+        .plant-info p {
+            color: #7b897b;
+            font-size: 14px;
+            line-height: 1.6;
+            min-height: 45px;
+        }
+
+        .plant-tag {
+            display: inline-block;
+            background: #edf5e9;
+            color: #66875d;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin: 12px 0;
+        }
+
+        .plant-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .price {
+            font-size: 20px;
+            font-weight: 800;
+            color: #47764d;
+        }
+
+        .cart-btn {
+            border: none;
+            background: #7fa574;
+            color: white;
+            padding: 10px 14px;
+            border-radius: 20px;
+            font-family: 'Nunito', sans-serif;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .cart-btn:hover {
+            background: #527d4d;
+        }
+
+        .no-results {
+            display: none;
+            text-align: center;
+            padding: 30px;
+            color: #718071;
+            font-size: 18px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #35583b;
+            color: white;
+            text-align: center;
+            padding: 25px 15px;
+            line-height: 1.8;
+        }
+
+        footer p {
+            font-size: 14px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 1100px) {
+            .plant-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 800px) {
+            header {
+                justify-content: center;
+            }
+
+            nav {
+                justify-content: center;
+            }
+
+            .plant-grid {
+                grid-template-columns: repeat(2, 1fr);
+                padding: 0 5% 50px;
+            }
+
+            .banner h1 {
+                font-size: 36px;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .plant-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .plant-card img {
+                height: 250px;
+            }
+
+            .banner h1 {
+                font-size: 30px;
+            }
+
+            .filters input,
+            .filters select {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <header>
+        <a href="index.html" class="brand">
+            <img src="images/logo.png" alt="Dewdrop Lane logo">
+            <h2>Dewdrop Lane</h2>
+        </a>
+
+       <nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="plants.html">Plants</a>
+    <a href="care.html">Care Tips</a>
+    <a href="essentials.html">Essentials</a>
+    <a href="contact.html">Contact</a>
+    <a href="feedback.html">Feedback</a>
+    <a href="login.html">Login</a>
+    <a href="signup.html">Sign Up</a>
+</nav>
+
+    </header>
+
+    <!-- BANNER -->
+
+    <section class="banner">
+        <h1>Our Little Green World 🌱</h1>
+        <p>Find the perfect plant to brighten your happy place.</p>
+    </section>
+
+    <!-- INTRODUCTION -->
+
+    <section class="intro">
+        <h2>Meet Your New Plant Babies</h2>
+        <p>
+            From tiny succulents to leafy indoor companions,
+            discover plants that bring freshness, beauty and
+            a little happiness into your everyday life.
+        </p>
+    </section>
+
+    <!-- SEARCH AND FILTER -->
+
+    <section class="filters">
+        <input
+            type="text"
+            id="search"
+            placeholder="Search your favourite plant..."
+            onkeyup="filterPlants()"
+        >
+
+        <select id="category" onchange="filterPlants()">
+            <option value="all">All Plants</option>
+            <option value="indoor">Indoor Plants</option>
+            <option value="ornamental">Ornamental Plants</option>
+            <option value="easy">Easy Care Plants</option>
+            <option value="succulent">Succulents</option>
+        </select>
+    </section>
+
+    <!-- PLANT CATALOGUE -->
+
+    <section class="plant-grid" id="plantGrid">
+
+        <!-- 1. MONEY PLANT -->
+
+        <div class="plant-card" data-name="money plant" data-category="indoor easy">
+            <img
+                src="https://www.ugaoo.com/cdn/shop/files/A_image_6_cb58ac54-59a6-4e42-b00e-cfb5fa5cfe35.jpg?v=1763726720"
+                alt="Money plant with green and yellow heart-shaped leaves"
+                loading="lazy"
+            >
+
+            <div class="plant-info">
+                <h3>Money Plant</h3>
+                <p>A lovely trailing plant with glossy heart-shaped leaves.</p>
+                <span class="plant-tag">Easy Care</span>
+
+                <div class="plant-bottom">
+                    <span class="price">₹199</span>
+                    <button class="cart-btn" onclick="addToCart('Money Plant', 199)">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. CROTON MAMMY -->
+
+        <div class="plant-card" data-name="croton mammy" data-category="ornamental">
+            <img
+                src="https://tropicalplantsofflorida.com/wp-content/uploads/Croton-Mammy-no-background-900x900.png"
+                alt="Croton Mammy plant with colourful curled leaves"
+                loading="lazy"
+            >
+
+            <div class="plant-info">
+                <h3>Croton Mammy</h3>
+                <p>A colourful plant with curly red, orange and green leaves.</p>
+                <span class="plant-tag">Colourful</span>
+
+                <div class="plant-bottom">
+                    <span class="price">₹349</span>
+                    <button class="cart-btn" onclick="addToCart('Croton Mammy', 349)">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. MING ARALIA -->
+
+        <div class="plant-card" data-name="ming aralia japanese ming aralia" data-category="ornamental">
+            <img
+                src="https://www.plantvine.com/plants/Ming-Aralia-1.jpg"
+                alt="Ming Aralia with delicate finely divided green leaves"
+                loading="lazy"
+            >
+
+            <div class="plant-info">
+                <h3>Japanese Ming Aralia</h3>
+                <p>A graceful plant with delicate, fern-like foliage.</p>
+                <span class="plant-tag">Ornamental</span>
+
+                <div class="plant-bottom">
+                    <span class="price">₹499</span>
+                    <button class="cart-btn" onclick="addToCart('Ming Aralia', 499)">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. SNAKE PLANT -->
+
+        <div class="plant-card" data-name="snake plant sansevieria" data-category="indoor easy">
+            <img
+                src="https://www.ikea.com/hr/hr/images/products/sansevieria-trifasciata-loncanica-svekrvin-jezik__0908898_pe676659_s5.jpg"
+                alt="Snake plant with tall striped sword-shaped leaves"
+                loading="lazy"
+            >
+
+            <div class="plant-info">
+                <h3>Snake Plant</h3>
+                <p>A hardy plant with upright, sword-shaped leaves.</p>
+                <span class="plant-tag">Easy Care</span>
+
+                <div class="plant-bottom">
+                    <span class="price">₹299</span>
+                    <button class="cart-btn" onclick="addToCart('Snake Plant', 299)">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. PEACE LILY -->
+
+        <div class="plant-card" data-name="peace lily spathiphyllum" data-category="indoor">
+            <img
+                src="https://img.crocdn.co.uk/images/products2/pl/20/00/03/43/pl2000034375_card3_lg.jpg"
+                alt="Peace lily with glossy leaves and a white flower"
+                loading="lazy"
+            >
+
+            <div class="plant-info">
+                <h3>Peace Lily</h3>
+                <p>A beautiful leafy plant with elegant white flowers.</p>
+                <span class="plant-tag">Flowering</span>
+
+                <div class="plant-bottom">
+                    <span class="price">₹399</span>
+                    <button class="cart-btn" onclick="addToCart('Peace Lily', 399)">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 6. ARECA PALM -->
+
+        <div class="plant-card" data-name="areca palm" data-category="indoor ornamental">
+            <img
+                src="https://www.peragashop.com/cdn/shop/files/pl2000028821_card3_lg.jpg?v=1763262989&width=1000"
+                alt="Areca palm with long feathery green fronds"
+                loading="lazy"
+            >
+
+            <div class="plant-info">
+                <h3>Areca Palm</h3>
+                <p>A tropical palm that adds a fresh, airy feeling.</p>
+                <span class="plant-tag">Tropical</span>
+
+                <div class="plant-bottom">
+                    <span class="price">₹599</span>
+                    <button class="cart-btn" onclick="addToCart('Areca Palm', 599)">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 7. MONSTERA -->
+
+        <div class="plant-card" data-name="monstera swiss cheese plant" data-category="indoor ornamental">
+            <img
+                src="https://easygrowseeds.com/cdn/shop/products/Monstera_1200x1200.jpg?v=1692794861"
+                alt="Monstera plant with large split and hole-filled leaves"
+                loading="lazy"
+            >
+
+            <div class="plant-info">
+                <h3>Monstera</h3>
+                <p>A statement plant with large, beautifully split leaves.</p>
+                <span class="plant-tag">Tropical</span>
+
+                <div class="plant-bottom">
+                    <span class="price">₹699</span>
+                    <button class="cart-btn" onclick="addToCart('Monstera', 699)">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 8. ZZ PLANT -->
+
+        <div class="plant-card" data-name="zz plant zamioculcas" data-category="indoor easy">
+            <img
+                src="https://i5.walmartimages.com/asr/f79a6c49-d34c-483a-88c4-39a1219792c4.89b30ee1557d054c5976cfcb0f5a1151.jpeg"
+                alt="ZZ plant with glossy dark green leaflets"
+                loading="lazy"
+            >
+
+            <div class="plant-info">
+                <h3>ZZ Plant</h3>
+                <p>A low-maintenance plant with shiny green leaves.</p>
+                <span class="plant-tag">Easy Care</span>
+
+                <div class="plant-bottom">
+                    <span class="price">₹449</span>
+                    <button class="cart-btn" onclick="addToCart('ZZ Plant', 449)">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 9. JADE PLANT -->
+
+        <div class="plant-card" data-name="jade plant crassula succulent" data-category="succulent easy">
+            <img
+                src="https://botanixcloutier.ca/cdn/shop/files/jade_lrg_grande.jpg?v=1733774789"
+                alt="Jade succulent with thick, rounded green leaves"
+                loading="lazy"
+            >
+
+            <div class="plant-info">
+                <h3>Jade Plant</h3>
+                <p>A cute succulent with thick, rounded leaves.</p>
+                <span class="plant-tag">Succulent</span>
+
+                <div class="plant-bottom">
+                    <span class="price">₹249</span>
+                    <button class="cart-btn" onclick="addToCart('Jade Plant', 249)">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 10. SPIDER PLANT -->
+
+        <div class="plant-card" data-name="spider plant chlorophytum" data-category="indoor easy">
+            <img
+                src="https://photo.floraccess.com/efud7aahmb7773ps6r46jkaeddel2cokl08pkjur_Preview480.jpg"
+                alt="Spider plant with long arching green and white leaves"
+                loading="lazy"
+            >
+
+            <div class="plant-info">
+                <h3>Spider Plant</h3>
+                <p>A cheerful plant with long, arching striped leaves.</p>
+                <span class="plant-tag">Easy Care</span>
+
+                <div class="plant-bottom">
+                    <span class="price">₹299</span>
+                    <button class="cart-btn" onclick="addToCart('Spider Plant', 299)">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 11. ALOE VERA -->
+
+        <div class="plant-card" data-name="aloe vera aloe succulent" data-category="succulent easy">
+            <img
+                src="https://www.plantvine.com/plants/Aloe-Vera-2-1.jpg"
+                alt="Aloe vera succulent with pointed fleshy leaves"
+                loading="lazy"
+            >
+
+            <div class="plant-info">
+                <h3>Aloe Vera</h3>
+                <p>A sun-loving succulent with thick, pointed leaves.</p>
+                <span class="plant-tag">Succulent</span>
+
+                <div class="plant-bottom">
+                    <span class="price">₹199</span>
+                    <button class="cart-btn" onclick="addToCart('Aloe Vera', 199)">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 12. RUBBER PLANT -->
+
+        <div class="plant-card" data-name="rubber plant ficus elastica" data-category="indoor ornamental">
+            <img
+                src="https://cdn02.plentymarkets.com/eb95fq0bnp5y/item/images/89839/full/Robusta-verzweigt-2000x2000.jpg"
+                alt="Rubber plant with broad glossy dark green leaves"
+                loading="lazy"
+            >
+
+            <div class="plant-info">
+                <h3>Rubber Plant</h3>
+                <p>A bold indoor plant with broad, shiny leaves.</p>
+                <span class="plant-tag">Ornamental</span>
+
+                <div class="plant-bottom">
+                    <span class="price">₹549</span>
+                    <button class="cart-btn" onclick="addToCart('Rubber Plant', 549)">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 13. LUCKY BAMBOO -->
+
+        <div class="plant-card" data-name="lucky bamboo dracaena bamboo" data-category="indoor easy">
+            <img
+                src="https://www.dobies.co.uk/product_images/DRAC_SANSTRAIT_L79953.jpg"
+                alt="Lucky bamboo stalks arranged in a glass vase with pebbles"
+                loading="lazy"
+            >
+
+            <div class="plant-info">
+                <h3>Lucky Bamboo</h3>
+                <p>A charming plant often displayed in water and pebbles.</p>
+                <span class="plant-tag">Easy Care</span>
+
+                <div class="plant-bottom">
+                    <span class="price">₹199</span>
+                    <button class="cart-btn" onclick="addToCart('Lucky Bamboo', 199)">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 14. PHILODENDRON -->
+
+        <div class="plant-card" data-name="philodendron heartleaf" data-category="indoor easy">
+            <img
+                src="https://cdn11.bigcommerce.com/s-oqm1pc/images/stencil/1280x1280/products/6513/27456/1-Philodendron-Cordatum-6_1800x1800_447a7ed9-08bd-4ba0-8049-08d98f5e1a4e__10782.1713469990.jpg?c=3"
+                alt="Heartleaf philodendron with trailing heart-shaped leaves"
+                loading="lazy"
+            >
+
+            <div class="plant-info">
+                <h3>Philodendron</h3>
+                <p>A lovely trailing plant with soft heart-shaped leaves.</p>
+                <span class="plant-tag">Indoor Favourite</span>
+
+                <div class="plant-bottom">
+                    <span class="price">₹399</span>
+                    <button class="cart-btn" onclick="addToCart('Philodendron', 399)">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <p class="no-results" id="noResults">
+        No plants found. Try searching for another plant 🌱
+    </p>
+
+    <!-- FOOTER -->
+
+    <footer>
+        <h3>Dewdrop Lane 🌿</h3>
+        <p>Where little drops nurture big dreams.</p>
+        <p>© 2026 Dewdrop Lane. Made with love for little plant lovers.</p>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+        function filterPlants() {
+            let searchInput = document.getElementById("search").value.toLowerCase();
+            let selectedCategory = document.getElementById("category").value;
+
+            let plants = document.querySelectorAll(".plant-card");
+            let visibleCount = 0;
+
+            plants.forEach(function(plant) {
+                let plantName = plant.getAttribute("data-name").toLowerCase();
+                let plantCategories = plant.getAttribute("data-category");
+
+                let matchesSearch = plantName.includes(searchInput);
+
+                let matchesCategory =
+                    selectedCategory === "all" ||
+                    plantCategories.includes(selectedCategory);
+
+                if (matchesSearch && matchesCategory) {
+                    plant.style.display = "block";
+                    visibleCount++;
+                } else {
+                    plant.style.display = "none";
+                }
+            });
+
+            document.getElementById("noResults").style.display =
+                visibleCount === 0 ? "block" : "none";
+        }
+
+        function addToCart(plantName, price) {
+            alert(
+                plantName + " added to your cart! 🌱\nPrice: ₹" + price
+            );
+        }
+    </script>
+
+</body>
+</html>

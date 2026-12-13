@@ -1,0 +1,607 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Plant Essentials | Dewdrop Lane</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: #f7fbf5;
+            color: #344b38;
+        }
+
+        header {
+            background: white;
+            padding: 15px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            box-shadow: 0 3px 15px rgba(50, 80, 50, 0.08);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .brand img {
+            width: 48px;
+            height: 48px;
+            object-fit: contain;
+        }
+
+        .brand h2 {
+            font-family: 'Quicksand', sans-serif;
+            color: #47764d;
+            font-size: 25px;
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #526b55;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #8aaa76;
+        }
+
+        /* HERO */
+
+        .hero {
+            background:
+                linear-gradient(rgba(36, 70, 42, 0.55),
+                rgba(36, 70, 42, 0.55)),
+                url("https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=1600&q=85");
+
+            background-size: cover;
+            background-position: center;
+            text-align: center;
+            color: white;
+            padding: 85px 20px;
+        }
+
+        .hero h1 {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 46px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            max-width: 650px;
+            margin: auto;
+            line-height: 1.8;
+        }
+
+        /* INTRO */
+
+        .intro {
+            text-align: center;
+            padding: 45px 20px 25px;
+        }
+
+        .intro h2 {
+            font-family: 'Quicksand', sans-serif;
+            color: #47764d;
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .intro p {
+            max-width: 700px;
+            margin: auto;
+            color: #718071;
+            line-height: 1.8;
+        }
+
+        /* FILTERS */
+
+        .filters {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            padding: 25px 20px 35px;
+        }
+
+        .filters input,
+        .filters select {
+            padding: 13px 18px;
+            border: 1px solid #d5e4d1;
+            border-radius: 25px;
+            background: white;
+            font-family: 'Nunito', sans-serif;
+            font-size: 15px;
+            outline: none;
+            min-width: 230px;
+        }
+
+        .filters input:focus,
+        .filters select:focus {
+            border-color: #83a978;
+        }
+
+        /* PRODUCT GRID */
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            padding: 0 7% 65px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 22px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(60, 90, 60, 0.09);
+            transition: 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 12px 28px rgba(60, 90, 60, 0.15);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 230px;
+            object-fit: cover;
+            display: block;
+            background: #eaf2e6;
+        }
+
+        .product-info {
+            padding: 22px;
+        }
+
+        .product-info h3 {
+            font-family: 'Quicksand', sans-serif;
+            color: #47764d;
+            font-size: 22px;
+            margin-bottom: 8px;
+        }
+
+        .product-info p {
+            color: #718071;
+            line-height: 1.7;
+            font-size: 14px;
+            min-height: 48px;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #edf5e9;
+            color: #66875d;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin: 12px 0;
+        }
+
+        .product-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .price {
+            font-size: 20px;
+            font-weight: 800;
+            color: #47764d;
+        }
+
+        .cart-btn {
+            border: none;
+            background: #7fa574;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 20px;
+            font-family: 'Nunito', sans-serif;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .cart-btn:hover {
+            background: #527d4d;
+        }
+
+        .no-results {
+            display: none;
+            text-align: center;
+            padding: 30px;
+            color: #718071;
+            font-size: 18px;
+        }
+
+        /* GARDENING NOTE */
+
+        .note {
+            background: #eaf3e5;
+            text-align: center;
+            padding: 55px 20px;
+        }
+
+        .note h2 {
+            font-family: 'Quicksand', sans-serif;
+            color: #47764d;
+            font-size: 30px;
+            margin-bottom: 15px;
+        }
+
+        .note p {
+            max-width: 650px;
+            margin: auto;
+            color: #718071;
+            line-height: 1.8;
+        }
+
+        .note a {
+            display: inline-block;
+            margin-top: 20px;
+            background: #7fa574;
+            color: white;
+            text-decoration: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-weight: 800;
+            transition: 0.3s;
+        }
+
+        .note a:hover {
+            background: #527d4d;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #35583b;
+            color: white;
+            text-align: center;
+            padding: 25px 15px;
+            line-height: 1.8;
+        }
+
+        footer p {
+            font-size: 14px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 900px) {
+            .product-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            header {
+                justify-content: center;
+            }
+
+            nav {
+                justify-content: center;
+            }
+
+            .product-grid {
+                grid-template-columns: 1fr;
+                padding: 0 5% 50px;
+            }
+
+            .hero h1 {
+                font-size: 34px;
+            }
+
+            .filters input,
+            .filters select {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="plants.html">Plants</a>
+    <a href="care.html">Care Tips</a>
+    <a href="essentials.html">Essentials</a>
+    <a href="contact.html">Contact</a>
+    <a href="feedback.html">Feedback</a>
+    <a href="login.html">Login</a>
+    <a href="signup.html">Sign Up</a>
+</nav>
+
+    <header>
+      
+<nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="plants.html">Plants</a>
+    <a href="care.html">Care Tips</a>
+    <a href="essentials.html">Essentials</a>
+    <a href="contact.html">Contact</a>
+    <a href="feedback.html">Feedback</a>
+    <a href="login.html">Login</a>
+    <a href="signup.html">Sign Up</a>
+</nav>
+
+    </header>
+
+    <!-- HERO -->
+
+    <section class="hero">
+        <h1>Little Things for Lovely Plants 🪴</h1>
+        <p>
+            Find everything your plant babies need to grow,
+            bloom and feel at home.
+        </p>
+    </section>
+
+    <!-- INTRO -->
+
+    <section class="intro">
+        <h2>Plant Care Essentials</h2>
+        <p>
+            From pretty pots to useful gardening tools,
+            explore our collection of little helpers for
+            your green corner.
+        </p>
+    </section>
+
+    <!-- SEARCH AND FILTER -->
+
+    <section class="filters">
+        <input
+            type="text"
+            id="search"
+            placeholder="Search an essential..."
+            onkeyup="filterProducts()"
+        >
+
+        <select id="category" onchange="filterProducts()">
+            <option value="all">All Essentials</option>
+            <option value="pots">Pots</option>
+            <option value="tools">Tools</option>
+            <option value="soil">Soil & Fertiliser</option>
+            <option value="watering">Watering</option>
+        </select>
+    </section>
+
+    <!-- PRODUCT CARDS -->
+
+    <section class="product-grid" id="productGrid">
+
+        <!-- 1. CERAMIC POT -->
+
+        <div class="product-card" data-name="ceramic plant pot" data-category="pots">
+            <img
+                src="https://images.unsplash.com/photo-1485955900006-10f4d324d411?auto=format&fit=crop&w=800&q=85"
+                alt="Decorative ceramic pot holding a green houseplant"
+                loading="lazy"
+            >
+
+            <div class="product-info">
+                <h3>Ceramic Plant Pot</h3>
+                <p>A pretty pot to give your favourite plant a cosy home.</p>
+                <span class="tag">Cute Decor</span>
+
+                <div class="product-bottom">
+                    <span class="price">₹299</span>
+                    <button class="cart-btn" onclick="addToCart('Ceramic Plant Pot', 299)">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. TERRACOTTA POT -->
+
+        <div class="product-card" data-name="terracotta clay pot" data-category="pots">
+            <img
+                src="https://images.unsplash.com/photo-1493815793585-d94ccbc86df8?auto=format&fit=crop&w=800&q=85"
+                alt="Natural terracotta clay plant pot"
+                loading="lazy"
+            >
+
+            <div class="product-info">
+                <h3>Terracotta Pot</h3>
+                <p>A classic clay pot with a natural earthy look.</p>
+                <span class="tag">Natural Style</span>
+
+                <div class="product-bottom">
+                    <span class="price">₹149</span>
+                    <button class="cart-btn" onclick="addToCart('Terracotta Pot', 149)">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. WATERING CAN -->
+
+        <div class="product-card" data-name="watering can" data-category="watering">
+            <img
+                src="https://images.unsplash.com/photo-1718873986752-fba00af699ae?auto=format&fit=crop&w=800&q=85"
+                alt="Watering can used to water a potted plant"
+                loading="lazy"
+            >
+
+            <div class="product-info">
+                <h3>Watering Can</h3>
+                <p>A handy little can for gentle and easy watering.</p>
+                <span class="tag">Plant Care</span>
+
+                <div class="product-bottom">
+                    <span class="price">₹249</span>
+                    <button class="cart-btn" onclick="addToCart('Watering Can', 249)">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. GARDENING TOOLS -->
+
+        <div class="product-card" data-name="gardening tools set" data-category="tools">
+            <img
+                src="https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=800&q=85"
+                alt="Gardening tools and supplies for plant care"
+                loading="lazy"
+            >
+
+            <div class="product-info">
+                <h3>Gardening Tool Set</h3>
+                <p>Useful tools to help you care for your little garden.</p>
+                <span class="tag">Garden Helper</span>
+
+                <div class="product-bottom">
+                    <span class="price">₹399</span>
+                    <button class="cart-btn" onclick="addToCart('Gardening Tool Set', 399)">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. POTTING SOIL -->
+
+        <div class="product-card" data-name="potting soil mix" data-category="soil">
+            <img
+                src="https://images.unsplash.com/photo-1589923188900-85dae523342b?auto=format&fit=crop&w=800&q=85"
+                alt="Potting soil prepared for planting"
+                loading="lazy"
+            >
+
+            <div class="product-info">
+                <h3>Potting Soil Mix</h3>
+                <p>A growing medium to support healthy plant roots.</p>
+                <span class="tag">Plant Nutrition</span>
+
+                <div class="product-bottom">
+                    <span class="price">₹199</span>
+                    <button class="cart-btn" onclick="addToCart('Potting Soil Mix', 199)">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 6. PLANT FERTILISER -->
+
+        <div class="product-card" data-name="plant fertiliser" data-category="soil">
+            <img
+                src="https://images.unsplash.com/photo-1599685315640-7ec1b7a7f2a0?auto=format&fit=crop&w=800&q=85"
+                alt="Plant care supplies for feeding garden plants"
+                loading="lazy"
+            >
+
+            <div class="product-info">
+                <h3>Plant Fertiliser</h3>
+                <p>A nutrient supplement to support plant growth.</p>
+                <span class="tag">Plant Food</span>
+
+                <div class="product-bottom">
+                    <span class="price">₹179</span>
+                    <button class="cart-btn" onclick="addToCart('Plant Fertiliser', 179)">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <p class="no-results" id="noResults">
+        No essentials found. Try another search 🌱
+    </p>
+
+    <!-- CARE MESSAGE -->
+
+    <section class="note">
+        <h2>Every Plant Deserves a Little Love 💚</h2>
+        <p>
+            Choose the right essentials and make plant care
+            a happy part of your everyday routine.
+        </p>
+
+        <a href="care.html">Explore Plant Care Tips</a>
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer>
+        <h3>Dewdrop Lane 🌿</h3>
+        <p>Where little drops nurture big dreams.</p>
+        <p>© 2026 Dewdrop Lane. Made with love for little plant lovers.</p>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+        function filterProducts() {
+            let searchInput =
+                document.getElementById("search").value.toLowerCase();
+
+            let selectedCategory =
+                document.getElementById("category").value;
+
+            let products =
+                document.querySelectorAll(".product-card");
+
+            let visibleCount = 0;
+
+            products.forEach(function(product) {
+                let productName =
+                    product.getAttribute("data-name").toLowerCase();
+
+                let productCategory =
+                    product.getAttribute("data-category");
+
+                let matchesSearch =
+                    productName.includes(searchInput);
+
+                let matchesCategory =
+                    selectedCategory === "all" ||
+                    productCategory === selectedCategory;
+
+                if (matchesSearch && matchesCategory) {
+                    product.style.display = "block";
+                    visibleCount++;
+                } else {
+                    product.style.display = "none";
+                }
+            });
+
+            document.getElementById("noResults").style.display =
+                visibleCount === 0 ? "block" : "none";
+        }
+
+        function addToCart(productName, price) {
+            alert(
+                productName + " added to your cart! 🌱\nPrice: ₹" + price
+            );
+        }
+    </script>
+
+</body>
+</html>

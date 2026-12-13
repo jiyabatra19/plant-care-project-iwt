@@ -1,0 +1,499 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Contact Us | Dewdrop Lane</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: #f7fbf5;
+            color: #344b38;
+        }
+
+        header {
+            background: white;
+            padding: 15px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            box-shadow: 0 3px 15px rgba(50, 80, 50, 0.08);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .brand img {
+            width: 48px;
+            height: 48px;
+            object-fit: contain;
+        }
+
+        .brand h2 {
+            font-family: 'Quicksand', sans-serif;
+            color: #47764d;
+            font-size: 25px;
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 17px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #526b55;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #8aaa76;
+        }
+
+        /* HERO */
+
+        .hero {
+            background:
+                linear-gradient(rgba(36, 70, 42, 0.58),
+                rgba(36, 70, 42, 0.58)),
+                url("https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=1600&q=85");
+
+            background-size: cover;
+            background-position: center;
+            text-align: center;
+            color: white;
+            padding: 80px 20px;
+        }
+
+        .hero h1 {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            line-height: 1.8;
+        }
+
+        /* INTRO */
+
+        .intro {
+            text-align: center;
+            padding: 45px 20px 25px;
+        }
+
+        .intro h2 {
+            font-family: 'Quicksand', sans-serif;
+            color: #47764d;
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .intro p {
+            color: #718071;
+            line-height: 1.8;
+        }
+
+        /* CONTACT SECTION */
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1.3fr;
+            gap: 30px;
+            padding: 30px 8% 70px;
+        }
+
+        .contact-info {
+            background: #eaf3e5;
+            padding: 35px;
+            border-radius: 25px;
+        }
+
+        .contact-info h2 {
+            font-family: 'Quicksand', sans-serif;
+            color: #47764d;
+            font-size: 26px;
+            margin-bottom: 15px;
+        }
+
+        .contact-info > p {
+            color: #718071;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+
+        .info-item {
+            background: white;
+            padding: 18px;
+            border-radius: 15px;
+            margin-bottom: 15px;
+        }
+
+        .info-item h3 {
+            color: #47764d;
+            font-size: 17px;
+            margin-bottom: 5px;
+        }
+
+        .info-item p {
+            color: #718071;
+            font-size: 14px;
+        }
+
+        /* FORM */
+
+        .contact-form {
+            background: white;
+            padding: 35px;
+            border-radius: 25px;
+            box-shadow: 0 5px 20px rgba(60, 90, 60, 0.08);
+        }
+
+        .contact-form h2 {
+            font-family: 'Quicksand', sans-serif;
+            color: #47764d;
+            font-size: 27px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 800;
+            color: #526b55;
+            margin-bottom: 7px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 13px 15px;
+            border: 1px solid #d5e4d1;
+            border-radius: 12px;
+            font-family: 'Nunito', sans-serif;
+            font-size: 15px;
+            outline: none;
+            background: #fbfdf9;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #83a978;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .submit-btn {
+            background: #7fa574;
+            color: white;
+            border: none;
+            padding: 13px 30px;
+            border-radius: 25px;
+            font-family: 'Nunito', sans-serif;
+            font-size: 16px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: #527d4d;
+            transform: translateY(-2px);
+        }
+
+        #successMessage {
+            display: none;
+            color: #47764d;
+            background: #edf5e9;
+            padding: 15px;
+            border-radius: 12px;
+            margin-top: 18px;
+            font-weight: 700;
+        }
+
+        /* SOCIAL SECTION */
+
+        .social {
+            text-align: center;
+            background: #eaf3e5;
+            padding: 45px 20px;
+        }
+
+        .social h2 {
+            font-family: 'Quicksand', sans-serif;
+            color: #47764d;
+            font-size: 29px;
+            margin-bottom: 12px;
+        }
+
+        .social p {
+            color: #718071;
+            margin-bottom: 20px;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .social-links a {
+            background: white;
+            color: #47764d;
+            text-decoration: none;
+            padding: 12px 22px;
+            border-radius: 25px;
+            font-weight: 800;
+            transition: 0.3s;
+        }
+
+        .social-links a:hover {
+            background: #7fa574;
+            color: white;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #35583b;
+            color: white;
+            text-align: center;
+            padding: 25px 15px;
+            line-height: 1.8;
+        }
+
+        footer p {
+            font-size: 14px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 800px) {
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            header {
+                justify-content: center;
+            }
+
+            nav {
+                justify-content: center;
+            }
+
+            .hero h1 {
+                font-size: 34px;
+            }
+
+            .contact-container {
+                padding: 20px 5% 50px;
+            }
+
+            .contact-info,
+            .contact-form {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <header>
+        <a href="index.html" class="brand">
+            <img src="images/logo.png" alt="Dewdrop Lane logo">
+            <h2>Dewdrop Lane</h2>
+        </a>
+   <nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="plants.html">Plants</a>
+    <a href="care.html">Care Tips</a>
+    <a href="essentials.html">Essentials</a>
+    <a href="contact.html">Contact</a>
+    <a href="feedback.html">Feedback</a>
+    <a href="login.html">Login</a>
+    <a href="signup.html">Sign Up</a>
+</nav>
+    
+    </header>
+
+    <!-- HERO -->
+
+    <section class="hero">
+        <h1>We'd Love to Hear From You 💚</h1>
+        <p>Have a question? Let's grow something beautiful together!</p>
+    </section>
+
+    <!-- INTRO -->
+
+    <section class="intro">
+        <h2>Get in Touch</h2>
+        <p>We are always happy to help our little plant-loving community.</p>
+    </section>
+
+    <!-- CONTACT DETAILS AND FORM -->
+
+    <section class="contact-container">
+
+        <div class="contact-info">
+            <h2>Let's Connect 🌿</h2>
+
+            <p>
+                Whether you need help choosing a plant,
+                have a question about an order, or simply
+                want to talk about plants, feel free to contact us.
+            </p>
+
+            <div class="info-item">
+                <h3>📧 Email</h3>
+                <p>hello@dewdroplane.com</p>
+            </div>
+
+            <div class="info-item">
+                <h3>📍 Location</h3>
+                <p>India</p>
+            </div>
+
+            <div class="info-item">
+                <h3>🕒 Working Hours</h3>
+                <p>Monday - Saturday</p>
+                <p>10:00 AM - 6:00 PM</p>
+            </div>
+
+            <div class="info-item">
+                <h3>🌱 Our Promise</h3>
+                <p>We will do our best to help every plant lover!</p>
+            </div>
+        </div>
+
+        <!-- CONTACT FORM -->
+
+        <div class="contact-form">
+            <h2>Send Us a Message</h2>
+
+            <form id="contactForm" onsubmit="sendMessage(event)">
+
+                <div class="form-group">
+                    <label for="name">Your Name</label>
+                    <input
+                        type="text"
+                        id="name"
+                        placeholder="Enter your name"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Enter your email"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="subject">Subject</label>
+
+                    <select id="subject" required>
+                        <option value="">Choose a subject</option>
+                        <option>Plant Enquiry</option>
+                        <option>Order Related</option>
+                        <option>Plant Care Help</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Your Message</label>
+                    <textarea
+                        id="message"
+                        placeholder="Write your message here..."
+                        required
+                    ></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    Send Message 💌
+                </button>
+
+                <p id="successMessage" role="status">
+                    Thank you! Your message has been recorded successfully. 🌱
+                </p>
+
+            </form>
+        </div>
+
+    </section>
+
+    <!-- SOCIAL MEDIA -->
+
+    <section class="social">
+        <h2>Follow Our Green Journey 🌿</h2>
+
+        <p>Stay connected and get more plant inspiration.</p>
+
+        <div class="social-links">
+            <a href="https://www.instagram.com/" target="_blank">Instagram</a>
+            <a href="https://www.facebook.com/" target="_blank">Facebook</a>
+            <a href="https://www.pinterest.com/" target="_blank">Pinterest</a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer>
+        <h3>Dewdrop Lane 🌿</h3>
+        <p>Where little drops nurture big dreams.</p>
+        <p>© 2026 Dewdrop Lane. Made with love for little plant lovers.</p>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+        function sendMessage(event) {
+            event.preventDefault();
+
+            document.getElementById("successMessage").style.display = "block";
+
+            document.getElementById("contactForm").reset();
+        }
+    </script>
+
+</body>
+</html>

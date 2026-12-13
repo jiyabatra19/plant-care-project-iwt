@@ -1,0 +1,710 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>About Us | Dewdrop Lane</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Quicksand:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: #fbfcf7;
+            color: #405844;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* NAVBAR */
+
+        header {
+            background: white;
+            padding: 14px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            box-shadow: 0 4px 18px #dce8d866;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo img {
+            width: 52px;
+            height: 52px;
+            object-fit: contain;
+        }
+
+        .logo h2 {
+            color: #507b57;
+            font-size: 25px;
+            font-weight: 700;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 22px;
+        }
+
+        nav a {
+            font-size: 14px;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #8bb58c;
+        }
+
+        .login-btn {
+            background: #638c68;
+            color: white;
+            padding: 10px 22px;
+            border-radius: 30px;
+        }
+
+        /* HERO BANNER */
+
+        .banner {
+            min-height: 330px;
+            background:
+                linear-gradient(#35563b77, #35563b77),
+                url("https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=1600&q=85");
+
+            background-size: cover;
+            background-position: center;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 40px 20px;
+        }
+
+        .banner h1 {
+            font-size: 48px;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .banner p {
+            font-size: 18px;
+        }
+
+        /* ABOUT */
+
+        .about {
+            padding: 75px 8%;
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .about-img {
+            width: 50%;
+        }
+
+        .about-img img {
+            width: 100%;
+            height: 420px;
+            object-fit: cover;
+            border-radius: 30px;
+            box-shadow: 12px 12px 0 #e4eee0;
+        }
+
+        .about-text {
+            width: 50%;
+        }
+
+        .about-text h2 {
+            font-size: 36px;
+            color: #507b57;
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            font-size: 16px;
+            line-height: 2;
+            color: #748675;
+            margin-bottom: 16px;
+        }
+
+        .tagline {
+            color: #638c68 !important;
+            font-weight: 800;
+            font-size: 18px !important;
+        }
+
+        /* MISSION */
+
+        .mission {
+            background: #edf4e8;
+            padding: 65px 8%;
+            text-align: center;
+        }
+
+        .mission h2 {
+            font-size: 34px;
+            color: #507b57;
+            margin-bottom: 20px;
+        }
+
+        .mission p {
+            max-width: 800px;
+            margin: auto;
+            color: #748675;
+            line-height: 2;
+            font-size: 16px;
+        }
+
+        /* PLANT GALLERY */
+
+        .gallery {
+            padding: 75px 8%;
+        }
+
+        .heading {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .heading h2 {
+            color: #507b57;
+            font-size: 36px;
+            margin-bottom: 12px;
+        }
+
+        .heading p {
+            color: #829382;
+            font-size: 16px;
+        }
+
+        .plant-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .plant-card {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 7px 22px #dce8d866;
+            transition: 0.3s;
+        }
+
+        .plant-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 28px #cbdcc888;
+        }
+
+        .plant-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .plant-card h3 {
+            color: #507b57;
+            font-size: 21px;
+            padding: 20px 20px 8px;
+        }
+
+        .plant-card p {
+            color: #829382;
+            font-size: 14px;
+            padding: 0 20px 22px;
+            line-height: 1.7;
+        }
+
+        /* VALUES */
+
+        .values {
+            background: #f0f5ec;
+            padding: 70px 8%;
+        }
+
+        .value-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .value-card {
+            background: white;
+            padding: 32px 25px;
+            border-radius: 25px;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .value-card:hover {
+            transform: translateY(-6px);
+        }
+
+        .value-card h3 {
+            color: #507b57;
+            font-size: 21px;
+            margin-bottom: 14px;
+        }
+
+        .value-card p {
+            color: #829382;
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        /* QUOTE */
+
+        .quote {
+            background: #638c68;
+            color: white;
+            text-align: center;
+            padding: 60px 8%;
+        }
+
+        .quote h2 {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .quote p {
+            color: #e8f2e5;
+            font-size: 16px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #304c35;
+            color: white;
+            padding: 35px 8%;
+            text-align: center;
+        }
+
+        .footer-logo {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .footer-logo img {
+            width: 45px;
+            height: 45px;
+            object-fit: contain;
+        }
+
+        .footer-logo h2 {
+            font-size: 23px;
+            font-weight: 700;
+        }
+
+        footer p {
+            color: #d6e3d5;
+            font-size: 14px;
+            margin-top: 8px;
+        }
+
+        /* MOBILE RESPONSIVE */
+
+        @media (max-width: 900px) {
+
+            header {
+                justify-content: center;
+            }
+
+            nav {
+                justify-content: center;
+            }
+
+            .about {
+                flex-direction: column;
+            }
+
+            .about-img,
+            .about-text {
+                width: 100%;
+            }
+
+            .plant-grid,
+            .value-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            .banner h1 {
+                font-size: 34px;
+            }
+
+            .banner p {
+                font-size: 15px;
+            }
+
+            .about,
+            .gallery,
+            .values {
+                padding: 50px 6%;
+            }
+
+            .about-img img {
+                height: 280px;
+            }
+
+            .about-text h2,
+            .heading h2 {
+                font-size: 29px;
+            }
+
+            .plant-grid,
+            .value-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .plant-card img {
+                height: 270px;
+            }
+
+            .quote h2 {
+                font-size: 25px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+   
+<!-- NAVIGATION -->
+
+<header>
+
+    <div class="logo">
+        <a href="index.html">
+            <img src="images/logo.png" alt="Dewdrop Lane Logo">
+        </a>
+
+        <h2>Dewdrop Lane</h2>
+    </div>
+
+     <nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="plants.html">Plants</a>
+    <a href="care.html">Care Tips</a>
+    <a href="essentials.html">Essentials</a>
+    <a href="contact.html">Contact</a>
+    <a href="feedback.html">Feedback</a>
+    <a href="login.html">Login</a>
+    <a href="signup.html">Sign Up</a>
+</nav>
+
+</header>
+
+
+
+    <!-- BANNER -->
+
+    <section class="banner">
+
+        <div>
+            <h1>Our Little Green Story</h1>
+            <p>A happy place for every plant lover 🌿</p>
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT -->
+
+    <section class="about">
+
+        <div class="about-img">
+
+            <img
+                src="https://images.unsplash.com/photo-1485955900006-10f4d324d411?auto=format&fit=crop&w=1000&q=85"
+                alt="A beautiful collection of indoor plants">
+
+        </div>
+
+        <div class="about-text">
+
+            <h2>Welcome to Dewdrop Lane</h2>
+
+            <p>
+                Dewdrop Lane is a little corner of the internet
+                created for people who love plants, greenery,
+                and peaceful living spaces.
+            </p>
+
+            <p>
+                We believe that plants are more than decorations.
+                They bring freshness, beauty, and happiness
+                into our everyday lives.
+            </p>
+
+            <p>
+                From adorable Money Plants to colorful Crotons
+                and elegant Japanese Ming Aralia, we celebrate
+                the beauty of every leafy friend.
+            </p>
+
+            <p class="tagline">
+                Where little drops nurture big dreams.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- MISSION -->
+
+    <section class="mission">
+
+        <h2>Our Green Mission</h2>
+
+        <p>
+            Our mission is to make gardening simple, joyful,
+            and accessible to everyone.
+
+            We want to inspire beginners to grow their first plant,
+            help plant lovers discover new varieties, and encourage
+            everyone to bring a little nature into their homes.
+        </p>
+
+    </section>
+
+
+    <!-- PLANT PHOTO GALLERY -->
+
+    <section class="gallery">
+
+        <div class="heading">
+
+            <h2>Our Lovely Green Friends</h2>
+
+            <p>A little peek into our leafy world 🌱</p>
+
+        </div>
+
+        <div class="plant-grid">
+
+            <div class="plant-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1614594975525-e45190c55d0b?auto=format&fit=crop&w=800&q=85"
+                    alt="Money plant with green trailing leaves">
+
+                <h3>Money Plant</h3>
+
+                <p>
+                    A cheerful plant with heart-shaped leaves
+                    that brings a fresh touch to any room.
+                </p>
+
+            </div>
+
+
+            <div class="plant-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=800&q=85"
+                    alt="Colorful ornamental Croton plant">
+
+                <h3>Croton Mammy</h3>
+
+                <p>
+                    A colorful beauty with curly leaves
+                    and lovely shades of green, yellow, and red.
+                </p>
+
+            </div>
+
+
+            <div class="plant-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1509423350716-97f9360b4e09?auto=format&fit=crop&w=800&q=85"
+                    alt="Elegant ornamental green plant">
+
+                <h3>Japanese Ming Aralia</h3>
+
+                <p>
+                    A graceful ornamental plant with delicate
+                    leaves and a charming appearance.
+                </p>
+
+            </div>
+
+
+            <div class="plant-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1501594907352-04cda38ebc29?auto=format&fit=crop&w=800&q=85"
+                    alt="Green leafy houseplant in a pot">
+
+                <h3>Little Leafy Friends</h3>
+
+                <p>
+                    Every leaf has its own shape,
+                    personality, and natural beauty.
+                </p>
+
+            </div>
+
+
+            <div class="plant-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1497250681960-ef046c08a56e?auto=format&fit=crop&w=800&q=85"
+                    alt="Indoor plant collection in a cozy space">
+
+                <h3>Cozy Indoor Greens</h3>
+
+                <p>
+                    Create a peaceful little garden
+                    right inside your home.
+                </p>
+
+            </div>
+
+
+            <div class="plant-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1485955900006-10f4d324d411?auto=format&fit=crop&w=800&q=85"
+                    alt="Beautiful plants arranged together">
+
+                <h3>Our Green Corner</h3>
+
+                <p>
+                    A lovely collection of plants
+                    to brighten your everyday moments.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- VALUES -->
+
+    <section class="values">
+
+        <div class="heading">
+
+            <h2>What We Believe In</h2>
+
+            <p>Small values, big green dreams 💚</p>
+
+        </div>
+
+        <div class="value-grid">
+
+            <div class="value-card">
+
+                <h3>Love for Nature</h3>
+
+                <p>
+                    We celebrate greenery and encourage
+                    everyone to connect with nature.
+                </p>
+
+            </div>
+
+            <div class="value-card">
+
+                <h3>Beginner Friendly</h3>
+
+                <p>
+                    We make plant care easy and enjoyable
+                    for people starting their green journey.
+                </p>
+
+            </div>
+
+            <div class="value-card">
+
+                <h3>Happy Living</h3>
+
+                <p>
+                    We believe even one little plant
+                    can make a space feel special.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- BRAND QUOTE -->
+
+    <section class="quote">
+
+        <h2>Where little drops nurture big dreams.</h2>
+
+        <p>Let's make the world a little greener, together.</p>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="footer-logo">
+
+            <img src="images/logo.png"
+                 alt="Dewdrop Lane logo">
+
+            <h2>Dewdrop Lane</h2>
+
+        </div>
+
+        <p>Where little drops nurture big dreams.</p>
+
+        <p>© 2026 Dewdrop Lane. All rights reserved.</p>
+
+    </footer>
+
+</body>
+
+</html>

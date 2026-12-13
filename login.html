@@ -1,0 +1,336 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dewdrop Lane | Login</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f5f9f3;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 25px;
+        }
+
+        .container {
+            width: 950px;
+            min-height: 550px;
+            background-color: white;
+            display: flex;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(50, 90, 50, 0.15);
+        }
+
+        /* Left welcome section */
+
+        .welcome-section {
+            width: 50%;
+            background: linear-gradient(135deg, #dcebd7, #a9c9a0);
+            padding: 50px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .logo {
+            font-size: 32px;
+            color: #285c37;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .logo span {
+            color: #527d48;
+        }
+
+        .welcome-section h2 {
+            font-size: 27px;
+            color: #285c37;
+            margin-bottom: 15px;
+        }
+
+        .welcome-section p {
+            color: #49684a;
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        .plant-image {
+            font-size: 100px;
+            margin: 25px 0;
+        }
+
+        .tagline {
+            font-style: italic;
+            color: #285c37;
+            font-size: 17px;
+        }
+
+        /* Right login section */
+
+        .login-section {
+            width: 50%;
+            padding: 55px 45px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .login-section h1 {
+            color: #285c37;
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .login-section .subtitle {
+            color: #888;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        label {
+            display: block;
+            color: #385c3d;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #d5e3d1;
+            border-radius: 10px;
+            outline: none;
+            margin-bottom: 20px;
+            font-size: 14px;
+            background-color: #fbfdfb;
+        }
+
+        input:focus {
+            border-color: #659b61;
+            box-shadow: 0 0 5px rgba(101, 155, 97, 0.2);
+        }
+
+        .options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            font-size: 13px;
+        }
+
+        .remember {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            color: #666;
+        }
+
+        .remember input {
+            width: auto;
+            margin: 0;
+        }
+
+        .options a {
+            color: #4d874c;
+            text-decoration: none;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 14px;
+            background-color: #4f8750;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .login-btn:hover {
+            background-color: #356c3b;
+            transform: translateY(-2px);
+        }
+
+        .signup {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 14px;
+            color: #777;
+        }
+
+        .signup a {
+            color: #4f8750;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .footer {
+            text-align: center;
+            color: #9aaa96;
+            font-size: 12px;
+            margin-top: 25px;
+        }
+
+        /* Mobile responsive design */
+
+        @media (max-width: 750px) {
+            .container {
+                flex-direction: column;
+                width: 100%;
+                max-width: 450px;
+            }
+
+            .welcome-section,
+            .login-section {
+                width: 100%;
+            }
+
+            .welcome-section {
+                padding: 30px 25px;
+            }
+
+            .plant-image {
+                font-size: 65px;
+                margin: 15px 0;
+            }
+
+            .welcome-section h2 {
+                font-size: 23px;
+            }
+
+            .login-section {
+                padding: 35px 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<header>
+<nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="plants.html">Plants</a>
+    <a href="care.html">Care Tips</a>
+    <a href="essentials.html">Essentials</a>
+    <a href="contact.html">Contact</a>
+    <a href="feedback.html">Feedback</a>
+    <a href="login.html">Login</a>
+    <a href="signup.html">Sign Up</a>
+</nav>
+</header>
+    <div class="container">
+
+        <!-- Welcome Section -->
+
+        <div class="welcome-section">
+
+            <div class="logo">
+                🌿 Dewdrop <span>Lane</span>
+            </div>
+
+            <h2>Welcome to Your Green Haven!</h2>
+
+            <p>
+                Bring nature closer to home.
+                Discover beautiful plants, learn how to care
+                for them, and let your little garden grow.
+            </p>
+
+            <div class="plant-image">🪴</div>
+
+            <div class="tagline">
+                "Where Every Leaf Finds a Little Love"
+            </div>
+
+        </div>
+
+        <!-- Login Form -->
+
+        <div class="login-section">
+
+            <h1>Welcome Back!</h1>
+
+            <p class="subtitle">
+                Login to continue your gardening journey.
+            </p>
+
+            <form onsubmit="loginUser(event)">
+
+                <label for="email">Email Address</label>
+
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Enter your email"
+                    required
+                >
+
+                <label for="password">Password</label>
+
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Enter your password"
+                    required
+                >
+
+                <div class="options">
+
+                    <label class="remember">
+                        <input type="checkbox">
+                        Remember me
+                    </label>
+
+                    <a href="#">Forgot password?</a>
+
+                </div>
+
+                <button type="submit" class="login-btn">
+                    Login 🌱
+                </button>
+
+            </form>
+
+            <div class="signup">
+                New to Dewdrop Lane?
+                <a href="#">Create Account</a>
+            </div>
+
+            <div class="footer">
+                Made with ♡ for plant lovers
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+        function loginUser(event) {
+            event.preventDefault();
+
+            alert("Welcome to Dewdrop Lane! 🌿");
+        }
+    </script>
+
+</body>
+</html>
+
